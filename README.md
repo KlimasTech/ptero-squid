@@ -1,6 +1,6 @@
 # ptero-squid
 
-Dwa jajka (eggi) Pterodactyla „Squid”: mały serwer Linux dostępny przez SSH — **Alpine 3.21** i **Debian 12**. Pomysł wzorowany na darmowej ofercie FROG (Mikrus), ale na własnym panelu Pterodactyl.
+Jajko (egg) Pterodactyla „Squid” z dwoma obrazami do wyboru: mały serwer Linux dostępny przez SSH — **Alpine 3.21** i **Debian 12**. Pomysł wzorowany na darmowej ofercie FROG (Mikrus), ale na własnym panelu Pterodactyl.
 
 - Obrazy: `ghcr.io/klimastech/ptero-squid-alpine`, `ghcr.io/klimastech/ptero-squid-debian` (przebudowywane co poniedziałek).
 - Użytkownik `container` (uid 988), SSH na głównej alokacji serwera, logowanie **tylko kluczem**.
@@ -10,9 +10,9 @@ Dwa jajka (eggi) Pterodactyla „Squid”: mały serwer Linux dostępny przez SS
 
 ## Użycie
 
-1. Zaimportuj `egg-squid-alpine.json` i/lub `egg-squid-debian.json` (Admin → Eggs → Import).
+1. Zaimportuj `egg-squid.json` (Admin → Eggs → Import).
 2. Utwórz serwer z jedną alokacją (to port SSH). Zalecane limity: 256–512 MB RAM, 3 GB dysku.
-3. `ssh -p <port> container@<adres>`.
+3. System wybierasz obrazem Dockera (zakładka Startup). `ssh -p <port> container@<adres>`.
 
 ## Licencja
 

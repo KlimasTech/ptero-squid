@@ -5,12 +5,13 @@
     "update_url": null
   },
   "exported_at": "2026-12-23T09:00:00+01:00",
-  "name": "Squid Alpine",
+  "name": "Squid",
   "author": "kontakt@klimastech.eu.org",
-  "description": "Maly serwer Linux (Alpine) dostepny przez SSH (logowanie kluczem, uzytkownik container). Glowna alokacja = port SSH. Dane trwale w /home/container.",
+  "description": "Maly serwer Linux (Alpine lub Debian) dostepny przez SSH (logowanie kluczem, uzytkownik container). Glowna alokacja = port SSH. Dane trwale w /home/container. System wybierasz obrazem Dockera.",
   "features": null,
   "docker_images": {
-    "Squid Alpine (GHCR)": "ghcr.io/klimastech/ptero-squid-alpine:latest"
+    "Squid Alpine (GHCR)": "ghcr.io/klimastech/ptero-squid-alpine:latest",
+    "Squid Debian (GHCR)": "ghcr.io/klimastech/ptero-squid-debian:latest"
   },
   "file_denylist": [],
   "startup": "/bin/bash /entrypoint.sh",
