@@ -1,0 +1,40 @@
+name: Build and push images
+
+on:
+  schedule:
+    - cron: "17 3 * * 1"   # co poniedzialek: swieze pakiety
+  push:
+    branches: [main]
+    paths: [Dockerfile.alpine, Dockerfile.debian, entrypoint.sh, .github/workflows/build.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        variant: [alpine, debian]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - id: meta
+        run: echo "date=$(date -u +%Y%m%d)" >> "$GITHUB_OUTPUT"
+      - uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: Dockerfile.${{ matrix.variant }}
+          push: true
+          pull: true
+          no-cache: true
+          tags: |
+            ghcr.io/klimastech/ptero-squid-${{ matrix.variant }}:latest
+            ghcr.io/klimastech/ptero-squid-${{ matrix.variant }}:${{ steps.meta.outputs.date }}

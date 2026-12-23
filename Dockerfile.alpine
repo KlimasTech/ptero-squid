@@ -1,0 +1,22 @@
+FROM alpine:3.21
+
+LABEL org.opencontainers.image.source="https://github.com/KlimasTech/ptero-squid" \
+      org.opencontainers.image.description="Squid Alpine: maly serwer Linux z SSH dla Pterodactyla" \
+      org.opencontainers.image.licenses="MIT" \
+      maintainer="kontakt@klimastech.eu.org"
+
+RUN apk add --no-cache bash openssh-server openssh-sftp-server openssh-client \
+      curl wget git nano vim htop tmux rsync jq python3 py3-pip ca-certificates tzdata \
+      procps coreutils findutils grep sed gawk tar gzip unzip bind-tools iputils \
+      busybox-extras less shadow \
+    && mkdir -p /run/sshd /var/empty \
+    && addgroup -g 988 container \
+    && adduser -D -u 988 -G container -h /home/container -s /bin/bash container \
+    && sed -i 's/^container:!:/container:*:/' /etc/shadow \
+    && chmod 755 /var/empty
+
+ENV USER=container HOME=/home/container LANG=C.UTF-8
+USER container
+WORKDIR /home/container
+COPY --chmod=755 entrypoint.sh /entrypoint.sh
+CMD ["/bin/bash", "/entrypoint.sh"]
